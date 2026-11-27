@@ -1,10 +1,12 @@
 # Coupon Pool
 
-![Package logo](vendor/coupon_pool/assets/logo.png)
+![Crested auklet](vendor/coupon_pool/assets/logo.png)
 
 Manage a finite campaign redemption pool with replenishment and explicit suspension.
 
-Commerce and fulfillment · framework · 0.1.1
+Commerce and fulfillment · framework · 0.1.2
+
+Framework bird: Crested auklet.
 
 ## Drive the workflow
 
@@ -38,10 +40,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo coupon_pool@0.1.1
+nest demo coupon_pool@0.1.2
 blyxc native-run coupon_pool-demo/main.blyx
 ```
 
-Install with `nest add coupon_pool@0.1.1` and import `vendor::coupon_pool::coupon_pool`.
+Install with `nest add coupon_pool@0.1.2` and import `vendor::coupon_pool::coupon_pool`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

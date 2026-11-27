@@ -2,7 +2,7 @@
   "name": "blyx-coupon-pool",
   "displayName": "Coupon Pool for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Manage a finite campaign redemption pool with replenishment and explicit suspension.",
   "license": "MIT",
   "engines": {
