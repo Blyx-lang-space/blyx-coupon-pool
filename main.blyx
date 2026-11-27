@@ -1,0 +1,41 @@
+use std::cli;
+use std::text;
+use vendor::coupon_pool::coupon_pool;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = coupon_pool_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = coupon_pool_step(live, args_at(arguments, i), text_number(input));
+            let command = coupon_pool_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = coupon_pool_start();
+    state = coupon_pool_step(state, "launch", 3.0);
+    println!(coupon_pool_command(state));
+    state = coupon_pool_step(state, "pause", 0.0);
+    println!(coupon_pool_command(state));
+    state = coupon_pool_step(state, "redeem", 1.0);
+    println!(coupon_pool_command(state));
+    state = coupon_pool_step(state, "resume", 0.0);
+    println!(coupon_pool_command(state));
+    state = coupon_pool_step(state, "redeem", 3.0);
+    println!(coupon_pool_command(state));
+    state = coupon_pool_step(state, "refill", 2.0);
+    println!(coupon_pool_command(state));
+}

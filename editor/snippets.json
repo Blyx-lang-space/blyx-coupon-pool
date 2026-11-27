@@ -1,0 +1,27 @@
+{
+  "coupon_pool_start": {
+    "prefix": "coupon_pool_start",
+    "body": "coupon_pool_start()",
+    "description": "Coupon Pool \u00b7 Manage a finite campaign redemption pool with replenishment and explicit suspension."
+  },
+  "coupon_pool_step": {
+    "prefix": "coupon_pool_step",
+    "body": "coupon_pool_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Coupon Pool \u00b7 Manage a finite campaign redemption pool with replenishment and explicit suspension."
+  },
+  "coupon_pool_command": {
+    "prefix": "coupon_pool_command",
+    "body": "coupon_pool_command(${1:snapshot})",
+    "description": "Coupon Pool \u00b7 Manage a finite campaign redemption pool with replenishment and explicit suspension."
+  },
+  "coupon_pool_replay": {
+    "prefix": "coupon_pool_replay",
+    "body": "coupon_pool_replay(${1:events}, ${2:values})",
+    "description": "Coupon Pool \u00b7 Manage a finite campaign redemption pool with replenishment and explicit suspension."
+  },
+  "Import coupon_pool": {
+    "prefix": "use_coupon_pool",
+    "body": "use vendor::coupon_pool::coupon_pool;",
+    "description": "Import the installed Coupon Pool module"
+  }
+}

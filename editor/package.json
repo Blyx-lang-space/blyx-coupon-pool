@@ -1,0 +1,28 @@
+{
+  "name": "blyx-coupon-pool",
+  "displayName": "Coupon Pool for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Manage a finite campaign redemption pool with replenishment and explicit suspension.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/coupon_pool.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-coupon-pool.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
