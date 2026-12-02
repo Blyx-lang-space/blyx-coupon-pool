@@ -1,0 +1,63 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use coupon_pool;
+
+pub fn coupon_pool_verify_install() -> i64 {
+    let mut state = coupon_pool_start();
+    state = coupon_pool_step(state, "launch", 3.0);
+    if (coupon_pool_command(state)) != "publish_offer" { return 1; }
+    state = coupon_pool_step(state, "pause", 0.0);
+    if (coupon_pool_command(state)) != "pause_offer" { return 2; }
+    state = coupon_pool_step(state, "redeem", 1.0);
+    if (coupon_pool_command(state)) != "reject" { return 3; }
+    state = coupon_pool_step(state, "resume", 0.0);
+    if (coupon_pool_command(state)) != "publish_offer" { return 4; }
+    state = coupon_pool_step(state, "redeem", 3.0);
+    if (coupon_pool_command(state)) != "hide_offer" { return 5; }
+    state = coupon_pool_step(state, "refill", 2.0);
+    if (coupon_pool_command(state)) != "publish_offer" { return 6; }
+    if (len(coupon_pool_step([], "bad", 0.0))) != 0 { return 7; }
+    if (coupon_pool_command(coupon_pool_step(coupon_pool_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(coupon_pool_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "launch");
+    events = args_push(events, "pause");
+    events = args_push(events, "resume");
+    events = args_push(events, "redeem");
+    events = args_push(events, "refill");
+    if (coupon_pool_command(coupon_pool_replay(events, [3, 0, 0, 3, 2]))) != "publish_offer" { return 10; }
+    let branch_0 = coupon_pool_step([0, 0, 0], "launch", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && coupon_pool_command(branch_0) == "publish_offer") != true { return 11; }
+    let branch_1 = coupon_pool_step([1, 2, 0], "redeem", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && coupon_pool_command(branch_1) == "issue_codes") != true { return 12; }
+    let branch_2 = coupon_pool_step([1, 0, 0], "redeem", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && coupon_pool_command(branch_2) == "hide_offer") != true { return 13; }
+    let branch_3 = coupon_pool_step([1, 0, 0], "pause", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && coupon_pool_command(branch_3) == "pause_offer") != true { return 14; }
+    let branch_4 = coupon_pool_step([3, 0, 0], "resume", 0.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && coupon_pool_command(branch_4) == "publish_offer") != true { return 15; }
+    let branch_5 = coupon_pool_step([2, 0, 0], "refill", 1.0);
+    if (at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && coupon_pool_command(branch_5) == "publish_offer") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn coupon_pool_check_name(code: i64) -> str {
+    if code == 1 { return "launch 3.0: publish_offer"; }
+    if code == 2 { return "pause 0.0: pause_offer"; }
+    if code == 3 { return "redeem 1.0: reject"; }
+    if code == 4 { return "resume 0.0: publish_offer"; }
+    if code == 5 { return "redeem 3.0: hide_offer"; }
+    if code == 6 { return "refill 2.0: publish_offer"; }
+    if code == 7 { return "len(coupon_pool_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "coupon_pool_command(coupon_pool_step(coupon_pool_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(coupon_pool_replay(args_new(), [1]))"; }
+    if code == 10 { return "coupon_pool_command(coupon_pool_replay(events, [3, 0, 0, 3, 2]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && coupon_pool_command(branch_0) == \"publish_offer\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && coupon_pool_command(branch_1) == \"issue_codes\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && coupon_pool_command(branch_2) == \"hide_offer\""; }
+    if code == 14 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && coupon_pool_command(branch_3) == \"pause_offer\""; }
+    if code == 15 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && coupon_pool_command(branch_4) == \"publish_offer\""; }
+    if code == 16 { return "at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && coupon_pool_command(branch_5) == \"publish_offer\""; }
+    ""
+}
