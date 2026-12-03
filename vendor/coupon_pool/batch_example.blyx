@@ -1,0 +1,13 @@
+use std::cli;
+use coupon_pool;
+use batch;
+
+fn main() {
+    let first = coupon_pool_replay_chunk(coupon_pool_start(), args_push(args_push(args_new(), "launch"), "unrecognized"), [3.0, 0]);
+    let checkpoint = coupon_pool_resume(first);
+    let tail = coupon_pool_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "pause"), "resume"), "redeem"), "refill"), [0.0, 0.0, 3.0, 2.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(coupon_pool_command(checkpoint));
+    println!(coupon_pool_command(coupon_pool_resume(tail)));
+}
